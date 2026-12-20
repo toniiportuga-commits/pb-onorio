@@ -1,1 +1,6 @@
-{"apkUrl":"https://toniiportuga-commits.github.io/pb-onorio/v1.9-pb-onorio.apk","notes":"Aba Apresentacao compartilhavel por link: botao Compartilhar apresentacao (envia/copia o link direto) e Agendar orcamento registrando o pedido. Cliente pelo link ve apresentacao, catalogo e agendar, com Equipe visivel no menu.","version":"1.9","versionCode":10}
+{
+ "version": "2.0",
+ "versionCode": 11,
+ "apkUrl": "https://toniiportuga-commits.github.io/pb-onorio/v2.0-pb-onorio.apk",
+ "notes": "Notificação de atualização em todos os apps: o PB Onorio verifica ao abrir e a cada 5 minutos com o app aberto, avisa com notificação e banner com botão Baixar/Atualizar."
+}
