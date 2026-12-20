@@ -1,6 +1,6 @@
 {
- "version": "2.2",
- "versionCode": 13,
- "apkUrl": "https://toniiportuga-commits.github.io/pb-onorio/v2.2-pb-onorio.apk",
- "notes": "Cliente pelo link da apresentação vê somente apresentação, catálogo e agendar. Equipe, painel e master só para cadastrado aprovado. Login e cadastro intactos."
+ "version": "2.3",
+ "versionCode": 14,
+ "apkUrl": "https://toniiportuga-commits.github.io/pb-onorio/v2.3-pb-onorio.apk",
+ "notes": "Fotos e vídeos de serviços já realizados no catálogo entram automaticamente na apresentação. Login e cadastro intactos."
 }
