@@ -1,6 +1,6 @@
 {
- "version": "2.4",
- "versionCode": 15,
- "apkUrl": "https://toniiportuga-commits.github.io/pb-onorio/v2.4-pb-onorio.apk",
- "notes": "Correção das fotos: selecionar várias fotos de uma vez agora funciona, o salvamento é conferido no banco e os 12 serviços aparecem no catálogo e na apresentação. Login e cadastro intactos."
+ "version": "2.5",
+ "versionCode": 16,
+ "apkUrl": "https://toniiportuga-commits.github.io/pb-onorio/v2.5-pb-onorio.apk",
+ "notes": "No pedido, a opção de jardim agora tem só Manutenção de jardim selecionável, com botão direto para adicionar ao pedido. Login e cadastro intactos."
 }
