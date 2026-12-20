@@ -1,6 +1,6 @@
 {
- "version": "2.0",
- "versionCode": 11,
- "apkUrl": "https://toniiportuga-commits.github.io/pb-onorio/v2.0-pb-onorio.apk",
- "notes": "Notificação de atualização em todos os apps: o PB Onorio verifica ao abrir e a cada 5 minutos com o app aberto, avisa com notificação e banner com botão Baixar/Atualizar."
+ "version": "2.1",
+ "versionCode": 12,
+ "apkUrl": "https://toniiportuga-commits.github.io/pb-onorio/v2.1-pb-onorio.apk",
+ "notes": "PB Onorio mais profissional: apresentação premium, catálogo e agendamento refinados, textos e acessibilidade mobile melhorados. Login e cadastro intactos."
 }
