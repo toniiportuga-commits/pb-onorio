@@ -1,6 +1,6 @@
 {
- "version": "2.1",
- "versionCode": 12,
- "apkUrl": "https://toniiportuga-commits.github.io/pb-onorio/v2.1-pb-onorio.apk",
- "notes": "PB Onorio mais profissional: apresentação premium, catálogo e agendamento refinados, textos e acessibilidade mobile melhorados. Login e cadastro intactos."
+ "version": "2.2",
+ "versionCode": 13,
+ "apkUrl": "https://toniiportuga-commits.github.io/pb-onorio/v2.2-pb-onorio.apk",
+ "notes": "Cliente pelo link da apresentação vê somente apresentação, catálogo e agendar. Equipe, painel e master só para cadastrado aprovado. Login e cadastro intactos."
 }
