@@ -1,6 +1,6 @@
 {
- "version": "2.5",
- "versionCode": 16,
- "apkUrl": "https://toniiportuga-commits.github.io/pb-onorio/v2.5-pb-onorio.apk",
- "notes": "No pedido, a opção de jardim agora tem só Manutenção de jardim selecionável, com botão direto para adicionar ao pedido. Login e cadastro intactos."
+ "version": "2.6",
+ "versionCode": 17,
+ "apkUrl": "https://toniiportuga-commits.github.io/pb-onorio/v2.6-pb-onorio.apk",
+ "notes": "Novo serviço no catálogo e no pedido: Lavagem de bancos e teto de carro (categoria Automotivo), selecionável para orçamento. Login e cadastro intactos."
 }
