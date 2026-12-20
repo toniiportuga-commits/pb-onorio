@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PB Clean House & Jardinagem Onorio — Agende seu orçamento</title>
+<meta name="description" content="Limpeza, higienização e jardinagem para residências e empresas. Veja os serviços, fotos e vídeos e agende seu orçamento online.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PB Clean House & Jardinagem Onorio">
+<meta property="og:title" content="PB Clean House & Jardinagem Onorio">
+<meta property="og:description" content="Vamos cuidar do seu espaço? Veja os serviços e agende seu orçamento online.">
+<meta property="og:url" content="https://toniiportuga-commits.github.io/pb-onorio/#/apresentacao">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PB Clean House & Jardinagem Onorio">
+<meta name="twitter:description" content="Limpeza, higienização e jardinagem. Agende seu orçamento online.">
+<meta name="theme-color" content="#0b1f3a">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f7f1e3;color:#12233d}
+header{position:sticky;top:0;z-index:20;background:#0b1f3a;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:12px;background:#f5c518;color:#0b1f3a;display:grid;place-items:center;font-weight:900}
+header b{font-size:17px}header small{display:block;color:#cbd8ec;font-weight:400}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}nav button{background:transparent;color:#fff;border:1px solid #ffffff55;border-radius:999px;padding:7px 11px;cursor:pointer}
+nav button.on{background:#f5c518;color:#0b1f3a;border-color:#f5c518;font-weight:700}
+main{max-width:1080px;margin:auto;padding:16px 14px 90px}
+.hero{background:linear-gradient(135deg,#0b1f3a,#16407a);color:#fff;border-radius:24px;padding:28px 22px;margin-bottom:16px}
+.hero .tag{color:#f5c518;font-weight:800;letter-spacing:.12em;font-size:12px}.hero h1{margin:8px 0;font-size:34px;line-height:1.05}.hero p{color:#dbe7f7;max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 8px 28px #0b1f3a14;margin-bottom:14px}
+.brand{cursor:pointer;border:3px solid transparent}.brand.on{border-color:#f5c518}.brand h2{margin:6px 0}
+.btn{background:#f5c518;color:#0b1f3a;border:0;border-radius:14px;padding:13px 18px;font-weight:800;cursor:pointer;width:100%}
+.btn.blue{background:#16407a;color:#fff}.btn.ghost{background:#fff;border:1px solid #cbd5e1;color:#12233d}.btn.red{background:#dc2626;color:#fff}.btn.green{background:#16a34a;color:#fff}
+.btn:disabled{opacity:.55}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:12px;font:inherit;background:#fff;margin:5px 0 12px}
+label{font-weight:700;font-size:14px}.muted{color:#64748b}.small{font-size:13px}
+.svc{display:flex;gap:12px;align-items:flex-start}.svc .ic{font-size:30px}.price{color:#16407a;font-weight:800}
+.chip{display:inline-block;background:#e8eef8;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;margin:2px}
+.chip.novo{background:#fef3c7}.chip.confirmado{background:#dbeafe}.chip.concluido{background:#dcfce7}.chip.cancelado{background:#fee2e2}
+.step{display:flex;gap:12px}.num{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#0b1f3a;color:#f5c518;display:grid;place-items:center;font-weight:900}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}.media figure{margin:0}.media img,.media video{width:100%;height:110px;object-fit:cover;border-radius:14px;background:#0b1f3a}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#0b1f3a;color:#fff;padding:13px 18px;border-radius:14px;z-index:99;max-width:92vw;box-shadow:0 10px 30px #0005}
+.modal{position:fixed;inset:0;background:#0008;z-index:50;display:grid;place-items:center;padding:16px}.modal .box{background:#fff;border-radius:22px;padding:22px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.kpi{font-size:30px;font-weight:900;color:#0b1f3a}
+.svc-card{overflow:hidden;padding:0}.svc-card .cover{height:170px;background:linear-gradient(135deg,#0b1f3a,#2f7d4f);display:grid;place-items:center;font-size:56px;position:relative}
+.svc-card .cover img,.svc-card .cover video{width:100%;height:100%;object-fit:cover}.svc-card .body{padding:16px}
+.thumbs{display:flex;gap:6px;margin-top:8px;overflow:auto}.thumbs img,.thumbs video{width:56px;height:44px;object-fit:cover;border-radius:8px;cursor:pointer;flex:0 0 auto}
+.gallery-main{width:100%;max-height:340px;object-fit:cover;border-radius:16px;background:#0b1f3a}
+.cartfab{position:fixed;right:16px;bottom:18px;z-index:40;background:#f5c518;color:#0b1f3a;border:0;border-radius:999px;padding:14px 18px;font-weight:900;box-shadow:0 10px 30px #0005;cursor:pointer}
+.master-tag{background:#7c3aed;color:#fff}.catbtn{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer;font-weight:700}.catbtn.on{background:#0b1f3a;color:#f5c518}
+@media(min-width:800px){.cols{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}.summary{position:sticky;top:82px}}
+</style></head><body>
+<header><div class="logo">PB</div><div><b>PB Clean House</b><small>&amp; Jardinagem Onorio · v1.2</small></div><nav id="nav"></nav></header>
+<main id="app"><div class="card">Carregando…</div></main>
+<div id="toast"></div><div id="modal"></div>
+<script>
+"use strict";
+var SUPA="https://gdmampzhweixllrcpxok.supabase.co";
+var KEY="sb_publishable_Xb4rJ5ndgw0FaT0gObs8Gg_EdvdRa47";
+var APP_VERSION="1.2",APP_VERSION_CODE=3;
+var SHARE_URL="https://toniiportuga-commits.github.io/pb-onorio/#/apresentacao";
+var MASTER_EMAILS=["toniiportuga@gmail.com"];
+var VERSION_URL="https://toniiportuga-commits.github.io/pb-onorio/version.json";
+var DEFAULT_SERVICES=[
+["PB Clean House","Limpeza residencial padrão","Limpeza","Limpeza completa da casa, cômodo a cômodo.",180],
+["PB Clean House","Limpeza pesada / pós-obra","Limpeza","Remoção de sujeira pesada e resíduos de obra.",360],
+["PB Clean House","Limpeza de vidros e esquadrias","Limpeza","Vidros, espelhos e esquadrias sem manchas.",120],
+["PB Clean House","Passadoria e organização","Organização","Roupas passadas e ambientes organizados.",180],
+["PB Clean House","Limpeza de estofados e tapetes","Higienização","Sofás, colchões, cadeiras e tapetes higienizados.",120],
+["PB Clean House","Limpeza comercial / escritórios","Comercial","Limpeza para empresas e escritórios.",240],
+["Jardinagem Onorio","Manutenção de jardim","Jardinagem","Corte, limpeza e cuidado do jardim.",180],
+["Jardinagem Onorio","Poda de árvores e cercas vivas","Jardinagem","Poda segura e modelagem.",180],
+["Jardinagem Onorio","Plantio e paisagismo","Paisagismo","Plantio e desenho do jardim.",360],
+["Jardinagem Onorio","Limpeza de terreno e quintal","Jardinagem","Limpeza completa de terreno e quintal.",360],
+["Jardinagem Onorio","Adubação e controle de pragas","Jardinagem","Saúde das plantas e controle de pragas.",120],
+["Jardinagem Onorio","Irrigação e gramado","Jardinagem","Instalação e cuidado de gramado e irrigação.",240]
+].map(function(a,i){return{id:"default-"+i,brand:a[0],name:a[1],category:a[2],description:a[3],duration_min:a[4],price_from_cents:0,active:true}});
+var S={view:"inicio",brand:"PB Clean House",services:[],cart:JSON.parse(localStorage.getItem("pb-cart")||"[]"),
+user:null,profile:null,requests:[],items:[],media:[],profiles:[],search:"",mediaFiles:[],attendant:"Bruna",
+phones:JSON.parse(localStorage.getItem("pb-phones")||'{"Bruna":"","Pedro":""}'),cat:"Todas",
+ svcMedia:JSON.parse(localStorage.getItem("pb-service-media")||"{}")};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(c){return c?("a partir de "+(c/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})):"Sob orçamento"}
+function toast(m){var t=document.getElementById("toast");t.innerHTML='<div class="toast">'+esc(m)+'</div>';setTimeout(function(){t.innerHTML=""},4500)}
+function session(){try{return JSON.parse(localStorage.getItem("pb-session")||"null")}catch(e){return null}}
+function setSession(s){if(s)localStorage.setItem("pb-session",JSON.stringify(s));else localStorage.removeItem("pb-session")}
+async function api(path,opt){
+ opt=opt||{};var ses=session();
+ var headers={apikey:KEY,"Content-Type":"application/json",Authorization:"Bearer "+((ses&&ses.access_token)||KEY)};
+ if(opt.prefer)headers.Prefer=opt.prefer;
+ var ctl=new AbortController();var to=setTimeout(function(){ctl.abort()},20000);
+ try{var r=await fetch(SUPA+path,{method:opt.method||"GET",headers:headers,body:opt.body?JSON.stringify(opt.body):undefined,signal:ctl.signal});
+  var txt=await r.text();var data=null;try{data=txt?JSON.parse(txt):null}catch(e){data=txt}
+  if(!r.ok)throw new Error((data&&(data.message||data.msg||data.error_description||data.error))||("Erro "+r.status));
+  return data;
+ }finally{clearTimeout(to)}
+}
+async function ensureSession(){
+ var ses=session();if(!ses)return null;
+ if(ses.expires_at&&ses.expires_at*1000>Date.now()+60000)return ses;
+ if(!ses.refresh_token){setSession(null);return null}
+ try{var d=await api("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:ses.refresh_token}});
+  d.expires_at=Math.floor(Date.now()/1000)+(d.expires_in||3600);setSession(d);return d;
+ }catch(e){setSession(null);return null}
+}
+async function loadServices(){
+ try{var d=await api("/rest/v1/services?select=*&active=eq.true&order=brand,name");
+  S.services=(d&&d.length)?d:DEFAULT_SERVICES;
+ }catch(e){S.services=DEFAULT_SERVICES}
+}
+async function loadProfile(){
+ var ses=await ensureSession();if(!ses){S.user=null;S.profile=null;return}
+ S.user=ses.user;
+ if(!S.user){try{S.user=await api("/auth/v1/user")}catch(e){}}
+ if(!S.user)return;
+ try{var d=await api("/rest/v1/profiles?select=*&id=eq."+S.user.id);
+  S.profile=d&&d[0]?d[0]:null;
+ }catch(e){S.profile=null}
+}
+function isMaster(){return !!(S.profile&&S.profile.status==="approved"&&(S.profile.role==="master"||(S.user&&MASTER_EMAILS.indexOf((S.user.email||"").toLowerCase())>=0)))}
+function isAdmin(){return isMaster()||!!(S.profile&&S.profile.status==="approved"&&S.profile.role==="admin")}
+function roleLabel(r){return r==="master"?"Master":r==="admin"?"Administrador":"Atendente"}
+function svcMedia(s){
+ var m=[];
+ if(Array.isArray(s.media))m=m.concat(s.media);
+ if(s.image_url)m.unshift({kind:"foto",data_url:s.image_url});
+ var local=S.svcMedia[s.id]||S.svcMedia[s.name]||[];
+ return m.concat(local);
+}
+function nav(){
+ var items=[["apresentacao","Apresentação"],["catalogo","Catálogo"],["agendar","Agendar ("+S.cart.length+")"]];
+ if(S.profile&&S.profile.status==="approved"){items.push(["painel","Painel"]);if(isMaster())items.push(["master","👑 Master"])}
+ else items.push(["entrar",S.user?"Minha conta":"Equipe"]);
+ document.getElementById("nav").innerHTML=items.map(function(i){
+  return '<button class="'+(S.view===i[0]?"on":"")+'" onclick="go(\''+i[0]+'\')">'+esc(i[1])+'</button>'}).join("");
+}
+function go(v){S.view=v;try{history.replaceState(null,"",location.pathname+(v==="apresentacao"?"#/apresentacao":v==="agendar"?"#/agendamento":v==="catalogo"?"#/catalogo":""))}catch(e){}render();window.scrollTo(0,0)}
+function shareWhats(){var t="Conheça a PB Clean House & Jardinagem Onorio! Limpeza, higienização e jardinagem para residências e empresas. Veja os serviços e agende seu orçamento: "+SHARE_URL;window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}
+async function copyShare(){try{await navigator.clipboard.writeText(SHARE_URL);toast("Link copiado: "+SHARE_URL)}catch(e){prompt("Copie o link:",SHARE_URL)}}
+function shareBar(){return '<div class="card" style="text-align:center"><h2>Compartilhe com seus clientes</h2><p class="muted">Envie esta apresentação e receba pedidos de orçamento pelo link.</p><div class="row"><button class="btn green" onclick="shareWhats()">Compartilhar no WhatsApp</button><button class="btn blue" onclick="copyShare()">Copiar link</button><button class="btn" onclick="go(\'agendar\')">Agendar orçamento</button></div><p class="small muted" style="word-break:break-all">'+SHARE_URL+'</p></div>'}
+function renderPresentation(a){
+ a.innerHTML='<section class="hero"><div class="tag">PB CLEAN HOUSE & JARDINAGEM ONORIO</div><h1>Vamos cuidar do seu espaço?</h1><p>Limpeza, higienização e jardinagem para residências e empresas, com fotos e vídeos dos serviços e agendamento de orçamento online.</p><div class="row" style="max-width:560px"><button class="btn" onclick="go(\'agendar\')">Agendar orçamento</button><button class="btn green" onclick="shareWhats()">Compartilhar no WhatsApp</button></div></section>'
+ +brandCards()+'<h2>Nossos serviços</h2><div id="catlist">'+catalogList()+'</div>'
+ +'<div class="card"><h2>Como funciona</h2><p>1️⃣ Escolha os serviços no catálogo.<br>2️⃣ Envie fotos e vídeos do local.<br>3️⃣ Registre o pedido e confirme pelo WhatsApp.</p><button class="btn" onclick="go(\'agendar\')">Agendar orçamento</button></div>'
+ +shareBar();
+}
+function brandCards(){
+ return '<div class="grid">'+["PB Clean House","Jardinagem Onorio"].map(function(b){
+  return '<div class="card brand '+(S.brand===b?"on":"")+'" onclick="S.brand=\''+b+'\';render()"><div style="font-size:34px">'+(b.indexOf("PB")===0?"🧹":"🌿")+'</div><h2>'+b+'</h2><p class="muted">'+(b.indexOf("PB")===0?"Higienização e limpeza para residências e empresas.":"Jardins, poda, paisagismo e gramado.")+'</p></div>'}).join("")+'</div>';
+}
+function serviceCard(s){
+ var inCart=S.cart.some(function(c){return c.name===s.name});
+ var media=svcMedia(s);
+ var cover=media.length?(media[0].kind==="video"?'<video src="'+media[0].data_url+'" muted playsinline></video>':'<img src="'+media[0].data_url+'" alt="'+esc(s.name)+'">')
+   :'<span>'+(s.brand.indexOf("PB")===0?"✨":"🌱")+'</span>';
+ return '<div class="card svc-card"><div class="cover" onclick="openService(\''+esc(s.id)+'\')">'+cover+'</div><div class="body">'
+ +'<span class="chip">'+esc(s.category||s.brand)+'</span><h3 style="margin:8px 0 4px">'+esc(s.name)+'</h3><div class="muted small">'+esc(s.description||"")+'</div>'
+ +'<div class="small" style="margin:8px 0">⏱ '+(s.duration_min||60)+' min · <span class="price">'+money(s.price_from_cents)+'</span></div>'
+ +(media.length>1?'<div class="thumbs">'+media.map(function(m){return m.kind==="video"?'<video src="'+m.data_url+'" muted onclick="openService(\''+esc(s.id)+'\')"></video>':'<img src="'+m.data_url+'" onclick="openService(\''+esc(s.id)+'\')">'}).join("")+'</div>':"")
+ +'<div class="row" style="margin-top:10px"><button class="btn ghost" onclick="openService(\''+esc(s.id)+'\')">Ver fotos/vídeos</button>'
+ +'<button class="btn '+(inCart?"ghost":"")+'" onclick="toggleCart(\''+esc(s.id)+'\')">'+(inCart?"Remover":"Adicionar")+'</button></div></div></div>';
+}
+function openService(id){
+ var s=S.services.find(function(x){return String(x.id)===String(id)});if(!s)return;
+ var media=svcMedia(s);
+ document.getElementById("modal").innerHTML='<div class="modal"><div class="box" style="max-width:680px">'
+ +'<h2 style="margin-top:0">'+esc(s.name)+'</h2><span class="chip">'+esc(s.brand)+'</span><span class="chip">'+esc(s.category||"")+'</span>'
+ +'<p class="muted">'+esc(s.description||"")+'</p><p>⏱ '+(s.duration_min||60)+' min · <span class="price">'+money(s.price_from_cents)+'</span></p>'
+ +(media.length?'<div id="galmain">'+galleryMain(media[0])+'</div><div class="thumbs">'+media.map(function(m,i){return m.kind==="video"?'<video src="'+m.data_url+'" muted onclick="galShow(\''+esc(s.id)+'\','+i+')"></video>':'<img src="'+m.data_url+'" onclick="galShow(\''+esc(s.id)+'\','+i+')">'}).join("")+'</div>'
+   :'<div class="card" style="text-align:center;font-size:52px">'+(s.brand.indexOf("PB")===0?"✨":"🌱")+'<p class="muted small">Fotos e vídeos em breve.</p></div>')
+ +'<div class="row" style="margin-top:12px"><button class="btn" onclick="toggleCart(\''+esc(s.id)+'\');document.getElementById(\'modal\').innerHTML=\'\'">Adicionar ao orçamento</button>'
+ +'<button class="btn ghost" onclick="document.getElementById(\'modal\').innerHTML=\'\'">Fechar</button></div></div></div>';
+}
+function galleryMain(m){return m.kind==="video"?'<video class="gallery-main" src="'+m.data_url+'" controls playsinline></video>':'<img class="gallery-main" src="'+m.data_url+'">'}
+function galShow(id,i){var s=S.services.find(function(x){return String(x.id)===String(id)});if(!s)return;var m=svcMedia(s)[i];if(m)document.getElementById("galmain").innerHTML=galleryMain(m)}
+function cartFab(){
+ return S.cart.length&&S.view!=="agendar"?'<button class="cartfab" onclick="go(\'agendar\')">🛒 Orçamento ('+S.cart.length+')</button>':"";
+}
+function toggleCart(id){
+ var s=S.services.find(function(x){return String(x.id)===String(id)});if(!s)return;
+ var i=S.cart.findIndex(function(c){return c.name===s.name});
+ if(i>=0)S.cart.splice(i,1);else S.cart.push({service_id:(String(s.id).indexOf("default-")===0?null:s.id),name:s.name,brand:s.brand,qty:1,detail:"",price_from_cents:s.price_from_cents||0});
+ saveCart();render();
+}
+function saveCart(){localStorage.setItem("pb-cart",JSON.stringify(S.cart));nav()}
+function catalogList(){
+ var list=S.services.filter(function(s){return s.brand===S.brand&&(S.cat==="Todas"||s.category===S.cat)&&(!S.search||(s.name+" "+(s.description||"")+" "+(s.category||"")).toLowerCase().indexOf(S.search.toLowerCase())>=0)});
+ return '<div class="grid">'+list.map(serviceCard).join("")+'</div>'||'<div class="card">Nenhum serviço encontrado.</div>';
+}
+function catChips(){
+ var cats=["Todas"];S.services.forEach(function(s){if(s.brand===S.brand&&s.category&&cats.indexOf(s.category)<0)cats.push(s.category)});
+ return '<div class="row" style="justify-content:flex-start;margin:10px 0">'+cats.map(function(c){return '<button class="catbtn '+(S.cat===c?"on":"")+'" style="flex:0 0 auto" onclick="S.cat=\''+esc(c)+'\';render()">'+esc(c)+'</button>'}).join("")+'</div>';
+}
+function render(){
+ nav();var a=document.getElementById("app");
+ if(S.view==="apresentacao"){renderPresentation(a)}
+ else if(S.view==="inicio"){
+  a.innerHTML='<section class="hero"><div class="tag">AGENDAMENTO ONLINE</div><h1>Vamos cuidar do seu espaço?</h1><p>Escolha os serviços, envie fotos e vídeos e registre seu pedido. A data é uma preferência e será confirmada junto com o orçamento pelo WhatsApp.</p><button class="btn" style="width:auto" onclick="go(\'agendar\')">Agendar agora</button></section>'
+  +brandCards()+'<h2>Serviços em destaque</h2><div class="grid">'+S.services.filter(function(s){return s.brand===S.brand}).slice(0,4).map(serviceCard).join("")+'</div>'+shareBar();
+ }
+ else if(S.view==="catalogo"){
+  a.innerHTML='<h1>Catálogo de serviços</h1>'+brandCards()+'<input placeholder="Buscar serviço…" value="'+esc(S.search)+'" oninput="S.search=this.value;document.getElementById(\'catlist\').innerHTML=catalogList()">'+catChips()+'<div id="catlist">'+catalogList()+'</div>'
+  +(S.cart.length?'<button class="btn" onclick="go(\'agendar\')">Continuar agendamento ('+S.cart.length+')</button>':"");
+ }
+ else if(S.view==="agendar")renderBooking(a);
+ else if(S.view==="entrar")renderAuth(a);
+ else if(S.view==="painel")renderPanel(a);
+ else if(S.view==="master"){if(isMaster())renderMaster(a);else{S.view="inicio";render();return}}
+ a.innerHTML+=cartFab();
+}
+function cartHtml(){
+ if(!S.cart.length)return '<p class="muted">Nenhum serviço escolhido ainda. Adicione acima ou no catálogo.</p>';
+ return S.cart.map(function(c,i){
+  return '<div class="card"><b>'+esc(c.name)+'</b> <span class="chip">'+esc(c.brand)+'</span><div class="row"><div><label>Quantidade</label><input type="number" min="1" value="'+c.qty+'" onchange="S.cart['+i+'].qty=Math.max(1,+this.value||1);saveCart();document.getElementById(\'summary\').innerHTML=summaryHtml()"></div><div><label>Tamanho ou detalhe</label><input value="'+esc(c.detail)+'" placeholder="Ex.: sofá de 3 lugares" onchange="S.cart['+i+'].detail=this.value;saveCart()"></div></div><button class="btn ghost" onclick="S.cart.splice('+i+',1);saveCart();render()">Remover</button></div>'}).join("");
+}
+function renderBooking(a){
+ var today=new Date().toISOString().slice(0,10);
+ a.innerHTML='<section class="hero"><div class="tag">AGENDAMENTO ONLINE</div><h1>Vamos cuidar do seu espaço?</h1><p>Preencha os detalhes e envie para nossa equipe. A data é uma preferência e será confirmada junto com o orçamento.</p></section>'
+ +'<div class="cols"><div>'
+ +'<div class="card"><div class="step"><div class="num">1</div><div style="flex:1"><h2>Escolha os serviços</h2>'+brandCards()
+ +'<label>Adicionar serviço</label><select id="addsvc"><option value="">Selecione…</option>'+S.services.filter(function(s){return s.brand===S.brand}).map(function(s){return '<option value="'+esc(s.id)+'">'+esc(s.name)+' — '+money(s.price_from_cents)+'</option>'}).join("")+'</select>'
+ +'<button class="btn blue" onclick="var v=document.getElementById(\'addsvc\').value;if(v)toggleCart(v)">Adicionar ao pedido</button><div style="height:12px"></div>'+cartHtml()+'</div></div></div>'
+ +'<div class="card"><div class="step"><div class="num">2</div><div style="flex:1"><h2>Escolha sua preferência</h2><label>Data preferida *</label><input type="date" id="f-date" min="'+today+'"><label>Período *</label><select id="f-period"><option>Manhã · 8h às 12h</option><option>Tarde · 13h às 17h</option></select></div></div></div>'
+ +'<div class="card"><div class="step"><div class="num">3</div><div style="flex:1"><h2>Seus dados</h2>'
+ +'<label>Nome *</label><input id="f-name" autocomplete="name"><label>WhatsApp com DDD *</label><input id="f-phone" inputmode="tel" placeholder="(44) 99999-9999">'
+ +'<label>Endereço do atendimento *</label><input id="f-address" placeholder="Rua, número e complemento"><div class="row"><div><label>Bairro</label><input id="f-neighborhood"></div><div><label>Cidade</label><input id="f-city"></div></div>'
+ +'<label>Com quem prefere falar?</label><select id="f-attendant" onchange="S.attendant=this.value"><option'+(S.attendant==="Bruna"?" selected":"")+'>Bruna</option><option'+(S.attendant==="Pedro"?" selected":"")+'>Pedro</option></select>'
+ +'<label>Observações</label><textarea id="f-notes" rows="3"></textarea>'
+ +'<label>Fotos e vídeos do local</label><input type="file" id="f-media" accept="image/*,video/*" multiple onchange="addMedia(this.files)"><p class="muted small">Até 6 arquivos. Fotos são comprimidas; vídeos até 8 MB cada.</p><div class="media" id="mediaprev">'+mediaPrev()+'</div>'
+ +'</div></div></div></div>'
+ +'<aside class="card summary"><div style="color:#b45309;font-weight:800">SEU RESUMO</div><div id="summary">'+summaryHtml()+'</div>'
+ +'<button class="btn green" id="submitbtn" onclick="submitRequest()">Registrar e abrir WhatsApp</button><p class="muted small">Seu pedido fica registrado para a equipe e a conversa abre já preenchida no WhatsApp.</p></aside></div>';
+}
+function summaryHtml(){
+ var total=S.cart.reduce(function(t,c){return t+(c.price_from_cents||0)*c.qty},0);
+ return '<p><b>Serviços:</b><br>'+(S.cart.length?S.cart.map(function(c){return "• "+esc(c.name)+" × "+c.qty+(c.detail?" ("+esc(c.detail)+")":"")}).join("<br>"):"Nenhum ainda")+'</p>'
+ +'<p><b>Valor:</b> '+(total?money(total):"Sob orçamento")+'</p><p class="muted small">Confira os dados antes de enviar.</p>';
+}
+function mediaPrev(){
+ return S.mediaFiles.map(function(m,i){
+  return '<figure>'+(m.kind==="video"?'<video src="'+m.data_url+'" controls></video>':'<img src="'+m.data_url+'">')
+  +'<button class="btn ghost" onclick="S.mediaFiles.splice('+i+',1);document.getElementById(\'mediaprev\').innerHTML=mediaPrev()">Remover</button></figure>'}).join("");
+}
+async function addMedia(files){
+ for(var i=0;i<files.length&&S.mediaFiles.length<6;i++){
+  var f=files[i];
+  if(f.type.indexOf("video")===0){
+   if(f.size>8*1024*1024){toast("Vídeo acima de 8 MB: "+f.name);continue}
+   S.mediaFiles.push({kind:"video",data_url:await readFile(f)});
+  }else if(f.type.indexOf("image")===0){
+   S.mediaFiles.push({kind:"foto",data_url:await compressImage(f)});
+  }
+ }
+ var el=document.getElementById("mediaprev");if(el)el.innerHTML=mediaPrev();
+}
+function readFile(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=rej;r.readAsDataURL(f)})}
+function compressImage(f){
+ return new Promise(function(res){
+  var img=new Image();var url=URL.createObjectURL(f);
+  img.onload=function(){
+   var max=1280,scale=Math.min(1,max/Math.max(img.width,img.height));
+   var c=document.createElement("canvas");c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+   c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+   res(c.toDataURL("image/jpeg",0.78));
+  };
+  img.onerror=function(){readFile(f).then(res)};
+  img.src=url;
+ });
+}
+function val(id){var e=document.getElementById(id);return e?e.value.trim():""}
+async function submitRequest(){
+ if(!S.cart.length)return toast("Escolha pelo menos um serviço.");
+ var name=val("f-name"),phone=val("f-phone"),address=val("f-address"),date=val("f-date"),period=val("f-period");
+ if(!name||phone.replace(/\D/g,"").length<10||!address||!date)return toast("Preencha nome, WhatsApp, endereço e data.");
+ var btn=document.getElementById("submitbtn");btn.disabled=true;btn.textContent="Registrando…";
+ var id=crypto.randomUUID();
+ var total=S.cart.reduce(function(t,c){return t+(c.price_from_cents||0)*c.qty},0);
+ try{
+  await api("/rest/v1/requests",{method:"POST",prefer:"return=minimal",body:{
+   id:id,brand:S.cart[0].brand,client_name:name,client_phone:phone,address:address,
+   neighborhood:val("f-neighborhood"),city:val("f-city"),preferred_date:date,period:period,
+   notes:val("f-notes"),status:"novo",attendant:S.attendant,total_cents:total}});
+  await api("/rest/v1/request_items",{method:"POST",prefer:"return=minimal",body:S.cart.map(function(c){
+   return{request_id:id,service_id:c.service_id,service_name:c.name,qty:c.qty,detail:c.detail}})});
+  if(S.mediaFiles.length)await api("/rest/v1/request_media",{method:"POST",prefer:"return=minimal",body:S.mediaFiles.map(function(m){
+   return{request_id:id,kind:m.kind,data_url:m.data_url}})});
+ }catch(e){btn.disabled=false;btn.textContent="Registrar e abrir WhatsApp";return toast("Não consegui registrar: "+e.message)}
+ var lines=["Olá, "+S.attendant+"! Fiz um pedido pelo site da PB Clean House & Jardinagem Onorio.","","Pedido: "+id.slice(0,8),"Nome: "+name,"WhatsApp: "+phone,
+ "Endereço: "+address+(val("f-neighborhood")?", "+val("f-neighborhood"):"")+(val("f-city")?", "+val("f-city"):""),
+ "Data preferida: "+date.split("-").reverse().join("/")+" · "+period,"","Serviços:"]
+ .concat(S.cart.map(function(c){return "• "+c.name+" × "+c.qty+(c.detail?" ("+c.detail+")":"")}));
+ if(val("f-notes"))lines.push("","Observações: "+val("f-notes"));
+ if(S.mediaFiles.length)lines.push("","Enviei "+S.mediaFiles.length+" foto(s)/vídeo(s) pelo site.");
+ lines.push("","Pode confirmar a disponibilidade e o orçamento?");
+ var num=(S.phones[S.attendant]||"").replace(/\D/g,"");
+ var url="https://wa.me/"+num+"?text="+encodeURIComponent(lines.join("\n"));
+ S.cart=[];S.mediaFiles=[];saveCart();
+ document.getElementById("modal").innerHTML='<div class="modal"><div class="box"><h2>✅ Pedido registrado!</h2><p>Pedido <b>'+id.slice(0,8)+'</b> salvo para a equipe. Toque abaixo para abrir o WhatsApp com a mensagem pronta.</p><a class="btn green" style="display:block;text-align:center;text-decoration:none" href="'+url+'" target="_blank" rel="noopener">Abrir WhatsApp</a><div style="height:8px"></div><button class="btn ghost" onclick="document.getElementById(\'modal\').innerHTML=\'\';go(\'inicio\')">Fechar</button></div></div>';
+}
+function renderAuth(a){
+ if(S.user&&S.profile&&S.profile.status!=="approved"){
+  a.innerHTML='<div class="card" style="text-align:center"><h2>Aguardando aprovação</h2><p class="muted">Sua conta foi criada. O administrador precisa aprovar seu acesso ao painel.</p><button class="btn ghost" onclick="logout()">Sair</button></div>';return;
+ }
+ if(S.user&&S.profile){S.view="painel";renderPanel(a);return}
+ a.innerHTML='<div class="card" style="max-width:480px;margin:auto"><h2>Área da equipe</h2>'
+ +'<label>Nome (cadastro)</label><input id="a-name"><label>E-mail</label><input id="a-email" type="email"><label>Senha</label><input id="a-pass" type="password">'
+ +'<button class="btn" onclick="login()">Entrar</button><div style="height:8px"></div><button class="btn blue" onclick="signup()">Criar conta</button>'
+ +'<p><a href="#" onclick="recover();return false">Esqueci minha senha</a></p><p class="muted small">O primeiro usuário vira administrador. Os demais aguardam aprovação.</p></div>';
+}
+async function login(){
+ try{var d=await api("/auth/v1/token?grant_type=password",{method:"POST",body:{email:val("a-email"),password:val("a-pass")}});
+  d.expires_at=Math.floor(Date.now()/1000)+(d.expires_in||3600);setSession(d);await loadProfile();
+  if(S.profile&&S.profile.status==="approved")go("painel");else render();
+ }catch(e){toast(e.message)}
+}
+async function signup(){
+ try{var d=await api("/auth/v1/signup",{method:"POST",body:{email:val("a-email"),password:val("a-pass"),data:{full_name:val("a-name")}}});
+  if(d.access_token){d.expires_at=Math.floor(Date.now()/1000)+(d.expires_in||3600);setSession(d);await loadProfile();render()}
+  else toast("Conta criada. Confirme o e-mail e depois entre.");
+ }catch(e){toast(e.message)}
+}
+async function recover(){
+ var email=val("a-email");if(!email)return toast("Digite seu e-mail primeiro.");
+ try{await api("/auth/v1/recover",{method:"POST",body:{email:email,redirect_to:location.origin+location.pathname}});
+  toast("E-mail de recuperação enviado.");
+ }catch(e){toast(e.message)}
+}
+function logout(){setSession(null);S.user=null;S.profile=null;go("inicio")}
+async function loadPanel(){
+ var r=await Promise.all([
+  api("/rest/v1/requests?select=*&order=created_at.desc"),
+  api("/rest/v1/request_items?select=*"),
+  api("/rest/v1/request_media?select=id,request_id,kind,data_url"),
+  api("/rest/v1/profiles?select=*"),
+  api("/rest/v1/services?select=*&order=brand,name")]);
+ S.requests=r[0]||[];S.items=r[1]||[];S.media=r[2]||[];S.profiles=r[3]||[];
+ if(r[4]&&r[4].length)S.services=r[4];
+}
+async function renderPanel(a){
+ a.innerHTML='<div class="card">Carregando painel…</div>';
+ try{await loadPanel()}catch(e){a.innerHTML='<div class="card">Erro: '+esc(e.message)+'</div>';return}
+ var novos=S.requests.filter(function(r){return r.status==="novo"}).length;
+ var receita=S.requests.filter(function(r){return r.status==="concluido"}).reduce(function(t,r){return t+(r.total_cents||0)},0);
+ var visibleProfiles=S.profiles.filter(function(p){return isMaster()||p.role!=="master"});
+ var hoje=new Date().toISOString().slice(0,10);
+ var agenda=S.requests.filter(function(r){return r.preferred_date>=hoje&&r.status!=="cancelado"}).sort(function(x,y){return x.preferred_date<y.preferred_date?-1:1});
+ a.innerHTML='<h1>Painel da equipe</h1><div class="grid">'
+ +'<div class="card"><div class="kpi">'+novos+'</div>Pedidos novos</div>'
+ +'<div class="card"><div class="kpi">'+S.requests.length+'</div>Pedidos no total</div>'
+ +(isMaster()?'<div class="card"><div class="kpi">'+(receita/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+'</div>Concluídos (referência)</div>':"")+'</div>'
+ +(isMaster()?'<div class="card"><h2>WhatsApp dos atendentes</h2><div class="row"><div><label>Bruna</label><input id="ph-bruna" value="'+esc(S.phones.Bruna)+'" placeholder="5544999999999"></div><div><label>Pedro</label><input id="ph-pedro" value="'+esc(S.phones.Pedro)+'" placeholder="5544999999999"></div></div><button class="btn blue" onclick="savePhones()">Salvar números</button><p class="muted small">Salvos neste aparelho e usados no botão do WhatsApp do agendamento.</p></div>':"")
+ +'<h2>Pedidos</h2>'+(S.requests.map(requestCard).join("")||'<div class="card">Nenhum pedido ainda.</div>')
+ +'<h2>Agenda</h2><div class="card">'+(agenda.map(function(r){return '<p><b>'+esc((r.preferred_date||"").split("-").reverse().join("/"))+'</b> · '+esc(r.period)+' · '+esc(r.client_name)+' <span class="chip '+esc(r.status)+'">'+esc(r.status)+'</span></p>'}).join("")||'<p class="muted">Sem agendamentos futuros.</p>')+'</div>'
+ +(isAdmin()?'<h2>Serviços e catálogo</h2><div class="card"><button class="btn blue" onclick="seedServices()">Cadastrar os 12 serviços padrão</button><div style="height:10px"></div>'
+ +'<div class="row"><div><label>Marca</label><select id="s-brand"><option>PB Clean House</option><option>Jardinagem Onorio</option></select></div><div><label>Nome</label><input id="s-name"></div><div><label>Preço a partir de (R$)</label><input id="s-price" type="number" step="0.01"></div></div>'
+  +'<label>Descrição</label><input id="s-desc"><button class="btn" onclick="addService()">Adicionar serviço</button></div>':"")
+ +(isAdmin()?S.services.map(serviceEditor).join(""):"")
+ +(isAdmin()?'<h2>Equipe</h2>'+visibleProfiles.map(function(p){
+   return '<div class="card"><b>'+esc(p.full_name||"Sem nome")+'</b> <span class="chip '+(p.role==="master"?"master-tag":"")+'">'+esc(roleLabel(p.role))+'</span> <span class="chip">'+esc(p.status)+'</span>'
+   +(isAdmin()&&p.status!=="approved"?'<div style="height:8px"></div><button class="btn green" onclick="approve(\''+p.id+'\')">Aprovar</button>':"")+'</div>'}).join(""):"")
+ +'<div class="card"><h2>Atualizações</h2><p class="muted">Versão instalada: '+APP_VERSION+'</p><button class="btn blue" onclick="checkUpdate(true)">Verificar atualizações</button><div style="height:8px"></div><button class="btn ghost" onclick="logout()">Sair</button></div>';
+}
+
+function serviceEditor(s){
+ var media=svcMedia(s);
+ return '<div class="card"><div class="svc"><div style="flex:1"><b>'+esc(s.name)+'</b> <span class="chip">'+esc(s.brand)+'</span><div class="muted small">'+money(s.price_from_cents)+' · '+media.length+' foto(s)/vídeo(s)</div></div>'
+ +(String(s.id).indexOf("default-")!==0?'<button class="btn ghost" style="width:auto" onclick="delService(\''+s.id+'\')">Excluir</button>':"")+'</div>'
+ +(media.length?'<div class="media" style="margin-top:10px">'+media.map(function(m,i){return '<figure>'+(m.kind==="video"?'<video src="'+m.data_url+'" controls></video>':'<img src="'+m.data_url+'">')
+   +'<button class="btn ghost" onclick="removeSvcMedia(\''+esc(s.id)+'\','+i+')">Remover</button></figure>'}).join("")+'</div>':"")
+ +'<label>Adicionar fotos e vídeos deste serviço</label><input type="file" accept="image/*,video/*" multiple onchange="addSvcMedia(\''+esc(s.id)+'\',this.files)">'
+ +'<p class="muted small">Aparecem no card e na galeria do catálogo. Vídeos até 8 MB.</p></div>';
+}
+async function addSvcMedia(id,files){
+ var s=S.services.find(function(x){return String(x.id)===String(id)});if(!s)return;
+ var media=svcMedia(s).slice();
+ for(var i=0;i<files.length&&media.length<10;i++){
+  var f=files[i];
+  if(f.type.indexOf("video")===0){if(f.size>8*1024*1024){toast("Vídeo acima de 8 MB: "+f.name);continue}media.push({kind:"video",data_url:await readFile(f)})}
+  else if(f.type.indexOf("image")===0)media.push({kind:"foto",data_url:await compressImage(f)});
+ }
+ await saveSvcMedia(s,media);
+}
+async function removeSvcMedia(id,i){
+ var s=S.services.find(function(x){return String(x.id)===String(id)});if(!s)return;
+ var media=svcMedia(s).slice();media.splice(i,1);await saveSvcMedia(s,media);
+}
+async function saveSvcMedia(s,media){
+ // Tenta gravar no banco (coluna media jsonb). Sem a coluna, guarda neste aparelho.
+ var saved=false;
+ if(String(s.id).indexOf("default-")!==0){
+  try{await api("/rest/v1/services?id=eq."+s.id,{method:"PATCH",prefer:"return=minimal",body:{media:media}});s.media=media;saved=true}catch(e){}
+ }
+ S.svcMedia[s.id]=saved?[]:media;
+ try{localStorage.setItem("pb-service-media",JSON.stringify(S.svcMedia))}catch(e){toast("Mídia grande demais para guardar neste aparelho.")}
+ toast(saved?"Fotos/vídeos salvos no catálogo.":"Salvo neste aparelho. Para aparecer para todos, rode o SQL da coluna media (painel Master).");
+ renderPanel(document.getElementById("app"));
+}
+async function renderMaster(a){
+ if(!isMaster()){go("inicio");return}
+ a.innerHTML='<div class="card">Carregando painel master…</div>';
+ try{await loadPanel()}catch(e){a.innerHTML='<div class="card">Erro: '+esc(e.message)+'</div>';return}
+ var receita=S.requests.filter(function(r){return r.status==="concluido"}).reduce(function(t,r){return t+(r.total_cents||0)},0);
+ var pendentes=S.profiles.filter(function(p){return p.status!=="approved"}).length;
+ a.innerHTML='<h1>👑 Painel Master</h1><p class="muted">Visível só para você e para a Muse. Administradores e atendentes não veem este painel nem os usuários master.</p>'
+ +'<div class="grid"><div class="card"><div class="kpi">'+S.requests.length+'</div>Pedidos</div>'
+ +'<div class="card"><div class="kpi">'+(receita/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+'</div>Financeiro concluído</div>'
+ +'<div class="card"><div class="kpi">'+pendentes+'</div>Aprovações pendentes</div>'
+ +'<div class="card"><div class="kpi">'+S.services.length+'</div>Serviços</div></div>'
+ +'<div class="card"><h2>Configurações</h2><div class="row"><div><label>WhatsApp Bruna</label><input id="ph-bruna" value="'+esc(S.phones.Bruna)+'" placeholder="5544999999999"></div>'
+ +'<div><label>WhatsApp Pedro</label><input id="ph-pedro" value="'+esc(S.phones.Pedro)+'" placeholder="5544999999999"></div></div>'
+ +'<button class="btn blue" onclick="savePhones()">Salvar números</button><div style="height:8px"></div>'
+ +'<button class="btn" onclick="seedServices()">Cadastrar os 12 serviços padrão</button><div style="height:8px"></div>'
+ +'<button class="btn ghost" onclick="exportRequests()">Exportar pedidos (JSON)</button><div style="height:8px"></div>'
+ +'<button class="btn ghost" onclick="checkUpdate(true)">Verificar atualizações · v'+APP_VERSION+'</button></div>'
+ +'<h2>Equipe completa (inclui master)</h2>'+S.profiles.map(function(p){
+   return '<div class="card"><b>'+esc(p.full_name||"Sem nome")+'</b> <span class="chip '+(p.role==="master"?"master-tag":"")+'">'+esc(roleLabel(p.role))+'</span> <span class="chip">'+esc(p.status)+'</span>'
+   +'<div class="row" style="margin-top:8px"><select id="role-'+p.id+'">'
+   +["master","admin","atendente"].map(function(r){return '<option value="'+r+'"'+(p.role===r?" selected":"")+'>'+roleLabel(r)+'</option>'}).join("")
+   +'</select><button class="btn blue" onclick="setRole(\''+p.id+'\')">Salvar cargo</button>'
+   +(p.status!=="approved"?'<button class="btn green" onclick="approve(\''+p.id+'\')">Aprovar</button>':"")+'</div></div>'}).join("")
+ +'<div class="card"><h2>Pedidos recentes</h2>'+(S.requests.slice(0,10).map(requestCard).join("")||'<p class="muted">Nenhum pedido.</p>')+'</div>'
+ +'<div class="card"><h2>SQL necessário no banco</h2><p class="muted small">Para o cargo master e a galeria valerem para todos os aparelhos, rode uma vez no SQL Editor do Supabase:</p>'
+ +'<textarea rows="14" readonly>alter table public.profiles drop constraint if exists profiles_role_check;\n'
+ +'alter table public.profiles add constraint profiles_role_check check (role in (\'master\',\'admin\',\'atendente\'));\n'
+ +'alter table public.services add column if not exists media jsonb not null default \'[]\'::jsonb;\n'
+ +'alter table public.services add column if not exists image_url text;\n'
+ +'-- is_approved_staff deve aceitar master:\n'
+ +'create or replace function public.is_approved_staff() returns boolean language sql security definer stable as $$ select exists(select 1 from public.profiles where id=auth.uid() and status=\'approved\' and role in (\'master\',\'admin\',\'atendente\')) $$;\n'
+ +'-- promover o primeiro usuário (Antonio) a master:\n'
+ +'update public.profiles set role=\'master\', status=\'approved\' where id=(select id from public.profiles order by created_at limit 1);</textarea></div>';
+}
+async function setRole(id){
+ var role=val("role-"+id);
+ try{await api("/rest/v1/profiles?id=eq."+id,{method:"PATCH",prefer:"return=minimal",body:{role:role,status:"approved"}});
+  toast("Cargo atualizado para "+roleLabel(role)+".");renderMaster(document.getElementById("app"));
+ }catch(e){toast("Não consegui: "+e.message+" Rode o SQL do painel Master.")}
+}
+function exportRequests(){
+ var blob=new Blob([JSON.stringify({requests:S.requests,items:S.items},null,2)],{type:"application/json"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="pb-pedidos.json";a.click();
+}
+function requestCard(r){
+ var items=S.items.filter(function(i){return i.request_id===r.id});
+ var media=S.media.filter(function(m){return m.request_id===r.id});
+ var phone=(r.client_phone||"").replace(/\D/g,"");if(phone.length<=11)phone="55"+phone;
+ return '<div class="card"><b>'+esc(r.client_name)+'</b> <span class="chip '+esc(r.status)+'">'+esc(r.status)+'</span> <span class="chip">'+esc(r.brand)+'</span>'
+ +'<p class="small">📅 '+esc((r.preferred_date||"").split("-").reverse().join("/"))+' · '+esc(r.period)+'<br>📍 '+esc(r.address)+(r.neighborhood?", "+esc(r.neighborhood):"")+(r.city?", "+esc(r.city):"")
+ +'<br>📱 '+esc(r.client_phone)+' · Atendente: '+esc(r.attendant||"-")+'</p>'
+ +'<p>'+items.map(function(i){return "• "+esc(i.service_name)+" × "+i.qty+(i.detail?" ("+esc(i.detail)+")":"")}).join("<br>")+'</p>'
+ +(r.notes?'<p class="muted">Obs.: '+esc(r.notes)+'</p>':"")
+ +(media.length?'<div class="media">'+media.map(function(m){return '<figure>'+(m.kind==="video"?'<video src="'+m.data_url+'" controls></video>':'<img src="'+m.data_url+'">')+'</figure>'}).join("")+'</div>':"")
+ +'<div class="row" style="margin-top:10px"><a class="btn green" style="text-align:center;text-decoration:none" target="_blank" href="https://wa.me/'+phone+'?text='+encodeURIComponent("Olá, "+r.client_name+"! Recebemos seu pedido "+String(r.id).slice(0,8)+" e vamos confirmar a disponibilidade e o orçamento.")+'">WhatsApp do cliente</a>'
+ +'<button class="btn blue" onclick="setStatus(\''+r.id+'\',\'confirmado\')">Confirmar</button><button class="btn" onclick="setStatus(\''+r.id+'\',\'concluido\')">Concluir</button><button class="btn red" onclick="setStatus(\''+r.id+'\',\'cancelado\')">Cancelar</button></div></div>';
+}
+async function setStatus(id,status){
+ try{await api("/rest/v1/requests?id=eq."+id,{method:"PATCH",prefer:"return=minimal",body:{status:status}});renderPanel(document.getElementById("app"))}
+ catch(e){toast(e.message)}
+}
+function savePhones(){
+ S.phones={Bruna:val("ph-bruna"),Pedro:val("ph-pedro")};
+ localStorage.setItem("pb-phones",JSON.stringify(S.phones));toast("Números salvos neste aparelho.");
+}
+async function seedServices(){
+ try{await api("/rest/v1/services",{method:"POST",prefer:"return=minimal",body:DEFAULT_SERVICES.map(function(s){
+   return{brand:s.brand,name:s.name,category:s.category,description:s.description,duration_min:s.duration_min,price_from_cents:0,active:true}})});
+  toast("Serviços cadastrados.");await loadServices();renderPanel(document.getElementById("app"));
+ }catch(e){toast(e.message)}
+}
+async function addService(){
+ try{await api("/rest/v1/services",{method:"POST",prefer:"return=minimal",body:{
+   brand:val("s-brand"),name:val("s-name"),description:val("s-desc"),
+   price_from_cents:Math.round((parseFloat(val("s-price"))||0)*100),duration_min:120,active:true}});
+  await loadServices();renderPanel(document.getElementById("app"));
+ }catch(e){toast(e.message)}
+}
+async function delService(id){
+ try{await api("/rest/v1/services?id=eq."+id,{method:"DELETE",prefer:"return=minimal"});await loadServices();renderPanel(document.getElementById("app"))}
+ catch(e){toast(e.message)}
+}
+async function approve(id){
+ try{await api("/rest/v1/profiles?id=eq."+id,{method:"PATCH",prefer:"return=minimal",body:{status:"approved"}});renderPanel(document.getElementById("app"))}
+ catch(e){toast(e.message)}
+}
+async function checkUpdate(manual){
+ try{
+  var r=await fetch(VERSION_URL+"?t="+Date.now(),{cache:"no-store"});
+  var d=await r.json();
+  if((d.versionCode||0)>APP_VERSION_CODE){
+   var native=!!window.AndroidPBOnorio;
+   document.getElementById("modal").innerHTML='<div class="modal"><div class="box"><h2>🎉 Nova versão disponível</h2><p>Saiu a <b>versão '+esc(d.version)+'</b>. Você está na v'+APP_VERSION+'.</p><p class="muted">'+esc(d.notes||"")+'</p>'
+   +(native?'<a class="btn" style="display:block;text-align:center;text-decoration:none" href="'+esc(d.apkUrl)+'" target="_blank">⬇ Baixar atualização</a>'
+           :'<button class="btn" onclick="location.href=location.pathname+\'?v='+esc(d.version)+'\'">Atualizar agora</button>')
+   +'<div style="height:8px"></div><button class="btn ghost" onclick="document.getElementById(\'modal\').innerHTML=\'\'">Agora não</button></div></div>';
+  }else if(manual)toast("Você já está na versão mais recente.");
+ }catch(e){if(manual)toast("Não consegui verificar agora.")}
+}
+async function setNewPass(){
+ try{await api("/auth/v1/user",{method:"PUT",body:{password:val("newpass")}});
+  toast("Senha alterada. Entre novamente.");setSession(null);S.view="entrar";render();
+ }catch(e){toast(e.message)}
+}
+async function boot(){
+ var hash=location.hash||"";
+ if(hash.indexOf("access_token")>=0){
+  var p=new URLSearchParams(hash.slice(1));
+  if(p.get("access_token")){
+   setSession({access_token:p.get("access_token"),refresh_token:p.get("refresh_token"),
+    expires_at:Math.floor(Date.now()/1000)+(+p.get("expires_in")||3600),user:null});
+   history.replaceState(null,"",location.pathname);
+   if(p.get("type")==="recovery"){
+    document.getElementById("app").innerHTML='<div class="card" style="max-width:480px;margin:auto"><h2>Definir nova senha</h2><label>Nova senha</label><input id="newpass" type="password"><button class="btn" onclick="setNewPass()">Salvar nova senha</button></div>';
+    return;
+   }
+  }
+ }
+ await loadServices();await loadProfile();
+ var h=location.hash||"";
+ if(h.indexOf("#/apresentacao")===0)S.view="apresentacao";
+ else if(h.indexOf("#/agendamento")===0)S.view="agendar";
+ else if(h.indexOf("#/catalogo")===0)S.view="catalogo";
+ render();
+ setTimeout(function(){checkUpdate(false)},2500);
+}
+boot();
+</script></body></html>
