@@ -1,6 +1,6 @@
 {
- "version": "2.6",
- "versionCode": 17,
- "apkUrl": "https://toniiportuga-commits.github.io/pb-onorio/v2.6-pb-onorio.apk",
- "notes": "Novo serviço no catálogo e no pedido: Lavagem de bancos e teto de carro (categoria Automotivo), selecionável para orçamento. Login e cadastro intactos."
+ "version": "2.7",
+ "versionCode": 18,
+ "apkUrl": "https://toniiportuga-commits.github.io/pb-onorio/v2.7-pb-onorio.apk",
+ "notes": "Vídeo de serviço realizado corrigido: botão separado para adicionar vídeo, reconhecimento pelo arquivo mesmo sem nome/tipo, capa do vídeo no catálogo e na apresentação, vídeos até 15 MB e mais tempo para salvar. Login e cadastro intactos."
 }
