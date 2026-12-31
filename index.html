@@ -156,7 +156,7 @@ body:not(.auth-view) .work-card h3{margin:6px 0 4px}
 "use strict";
 var SUPA="https://gdmampzhweixllrcpxok.supabase.co";
 var KEY="sb_publishable_Xb4rJ5ndgw0FaT0gObs8Gg_EdvdRa47";
-var APP_VERSION="2.7",APP_VERSION_CODE=18;
+var APP_VERSION="2.7.1",APP_VERSION_CODE=19;
 var SHARE_URL="https://toniiportuga-commits.github.io/pb-onorio/#/apresentacao";
 var TEAM_URL="https://toniiportuga-commits.github.io/pb-onorio/#/equipe";
 // Tudo junto dentro do app Android: apresentacao, catalogo, agendamento,
@@ -311,6 +311,82 @@ function nav(){
  document.getElementById("nav").innerHTML=items.map(function(i){
   return '<button type="button" class="'+(S.view===i[0]?"on":"")+'" '+(S.view===i[0]?'aria-current="page" ':"")+'onclick="go(\''+i[0]+'\')">'+esc(i[1])+'</button>'}).join("");
 }
+/* ===== Botão voltar (v2.7.1): pilha de navegação interna =====
+   Cada tela/modal vira um descritor {view, modal}. go() e a abertura/
+   fechamento do #modal empilham com history.pushState; o voltar do
+   Android chama window.__appBack() e o voltar do navegador cai no
+   popstate. Na raiz (apresentação inicial ou painel) __appBack
+   retorna 0 e o app fecha, como antes. As guardas de acesso são as
+   mesmas de go(): voltar nunca abre painel/master para quem não pode. */
+var NAV_STACK=[],NAV_IDX=-1,NAV_RESTORING=false;
+function navHash(v){return v==="apresentacao"?"#/apresentacao":v==="agendar"?"#/agendamento":v==="catalogo"?"#/catalogo":v==="entrar"?"#/equipe":v==="cadastro"?"#/cadastro":v==="painel"?"#/painel":v==="master"?"#/master":""}
+function navModalHTML(){var m=document.getElementById("modal");return m?m.innerHTML:""}
+function navDesc(){return {view:S.view,modal:navModalHTML()}}
+function navSame(a,b){return !!a&&!!b&&a.view===b.view&&a.modal===b.modal}
+function navGuard(v){
+ var aprovado=S.profile&&S.profile.status==="approved";
+ if(PUBLIC_MODE&&!aprovado&&["apresentacao","catalogo","agendar"].indexOf(v)<0)return "apresentacao";
+ if(v==="painel"&&!aprovado)return PUBLIC_MODE?"apresentacao":"entrar";
+ if(v==="master"&&!isMaster())return aprovado?"painel":(PUBLIC_MODE?"apresentacao":"entrar");
+ return v;
+}
+function navSyncHistory(push){
+ try{
+  var url=location.pathname+navHash(NAV_STACK[NAV_IDX].view);
+  if(push)history.pushState({pbNav:NAV_IDX},"",url);
+  else history.replaceState({pbNav:NAV_IDX},"",url);
+ }catch(e){}
+}
+function navSeed(desc){
+ if(NAV_IDX>=0)return;
+ NAV_STACK=[desc];NAV_IDX=0;navSyncHistory(false);
+}
+function navReset(){
+ NAV_STACK=[navDesc()];NAV_IDX=0;navSyncHistory(false);
+}
+function navPush(desc){
+ if(NAV_RESTORING)return;
+ if(NAV_IDX>=0&&navSame(NAV_STACK[NAV_IDX],desc))return;
+ /* Navegar para o descritor anterior é voltar: não duplica a pilha. */
+ if(NAV_IDX>0&&navSame(NAV_STACK[NAV_IDX-1],desc)){NAV_IDX--;navSyncHistory(false);return}
+ NAV_STACK=NAV_STACK.slice(0,NAV_IDX+1);
+ NAV_STACK.push(desc);NAV_IDX=NAV_STACK.length-1;
+ navSyncHistory(true);
+}
+function navRestore(idx){
+ if(idx<0||idx>=NAV_STACK.length)return;
+ NAV_IDX=idx;
+ var d=NAV_STACK[idx],v=navGuard(d.view);
+ NAV_RESTORING=true;
+ try{
+  S.view=v;render();
+  var m=document.getElementById("modal");
+  if(m)m.innerHTML=(v===d.view)?d.modal:"";
+  window.scrollTo(0,0);
+ }finally{NAV_RESTORING=false}
+ if(v!==d.view)NAV_STACK[idx]={view:v,modal:""};
+ navSyncHistory(false);
+}
+window.__appBack=function(){
+ if(NAV_IDX>0){navRestore(NAV_IDX-1);return 1}
+ return 0;
+};
+window.addEventListener("popstate",function(e){
+ var idx=(e.state&&typeof e.state.pbNav==="number")?e.state.pbNav:null;
+ if(idx===null||idx===NAV_IDX)return;
+ if(idx<NAV_STACK.length)navRestore(idx);
+});
+/* Modal aberto/fechado entra na pilha sem mexer em quem abre/fecha:
+   observa só os filhos diretos do #modal (galeria interna não conta). */
+(function(){
+ var m=document.getElementById("modal");
+ if(!m||typeof MutationObserver==="undefined")return;
+ new MutationObserver(function(){
+  if(NAV_RESTORING)return;
+  navSeed({view:S.view,modal:""});
+  navPush(navDesc());
+ }).observe(m,{childList:true});
+})();
 function go(v){
  if(v==="inicio")v="apresentacao";
  var aprovadoGo=S.profile&&S.profile.status==="approved";
@@ -318,8 +394,11 @@ function go(v){
  if(PUBLIC_MODE&&!aprovadoGo&&["apresentacao","catalogo","agendar"].indexOf(v)<0)v="apresentacao";
  if(v==="painel"&&!aprovadoGo)v=PUBLIC_MODE?"apresentacao":"entrar";
  if(v==="master"&&!isMaster())v=aprovadoGo?"painel":(PUBLIC_MODE?"apresentacao":"entrar");
- S.view=v;
- try{history.replaceState(null,"",location.pathname+(v==="apresentacao"?"#/apresentacao":v==="agendar"?"#/agendamento":v==="catalogo"?"#/catalogo":v==="entrar"?"#/equipe":v==="cadastro"?"#/cadastro":v==="painel"?"#/painel":v==="master"?"#/master":""))}catch(e){}
+ navSeed({view:S.view,modal:navModalHTML()});
+ var prevView=S.view;S.view=v;
+ /* Entrou na conta: o painel vira a raiz (voltar não cai no login). */
+ if((prevView==="entrar"||prevView==="cadastro")&&v==="painel")navReset();
+ else navPush(navDesc());
  render();window.scrollTo(0,0)}
 var SHARE_TEXT="Conheça a PB Clean House & Jardinagem Onorio! Limpeza, higienização e jardinagem para residências e empresas. Veja os serviços e agende seu orçamento: ";
 function shareWhats(){window.open("https://wa.me/?text="+encodeURIComponent(SHARE_TEXT+SHARE_URL),"_blank")}
@@ -675,7 +754,7 @@ async function recover(){
   AUTH_MSG={kind:"ok",text:"Enviamos um link para "+email+". Abra o e-mail, toque no link e crie uma senha nova."};render();
  }catch(e){authFail(friendlyAuthError(e))}
 }
-function logout(){setSession(null);S.user=null;S.profile=null;PUBLIC_MODE=false;go("apresentacao")}
+function logout(){setSession(null);S.user=null;S.profile=null;PUBLIC_MODE=false;go("apresentacao");navReset()}
 async function loadPanel(){
  var r=await Promise.all([
   api("/rest/v1/requests?select=*&order=created_at.desc"),
@@ -927,9 +1006,9 @@ boot();
 try{document.getElementById("brand-logo").src=BUILTIN_PHOTOS.logo}catch(e){}
 </script>
 <script>
-/* UPDATE_NOTIFY_V1 pb v2.6 */
+/* UPDATE_NOTIFY_V1 pb v2.7.1 */
 (function(){
- var APP="PB Onorio", CUR="2.6", CODE=17, URL="https://toniiportuga-commits.github.io/pb-onorio/version.json";
+ var APP="PB Onorio", CUR="2.7.1", CODE=19, URL="https://toniiportuga-commits.github.io/pb-onorio/version.json";
  var shownFor="", checking=false;
  function newer(info){ if(!info) return false; var c=parseInt(info.versionCode,10);
    if(!isNaN(c)&&c>0) return c>CODE;
